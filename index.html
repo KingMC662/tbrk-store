@@ -99,6 +99,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 <div class="gb"><h2>Masuk dulu ya</h2><p>Biar belanjaannya masuk ke akun yang bener.</p>
 <label>Main di edisi apa?</label>
 <div class="eds"><button class="ed" id="edJava">Java<small>pakai username</small></button><button class="ed" id="edBedrock">Bedrock<small>pakai gamertag</small></button></div>
+<div id="jt" style="display:none"><label>Jenis akun Java</label><div class="eds"><button class="ed" id="jtP">Premium<small>akun original</small></button><button class="ed" id="jtC">Crack<small>non-premium</small></button></div></div>
 <label>Nama kamu di Minecraft</label>
 <div class="nrow"><canvas id="av" width="8" height="8"></canvas><input id="nm" placeholder="Pilih edisi dulu" autocomplete="off" maxlength="20" disabled></div>
 <div id="hint">Pilih Java atau Bedrock dulu.</div>
@@ -179,7 +180,7 @@ var S="https://sociabuzz.com/deztzy/tribe";
 var PAY=[];
 function openCo(r){
 var P=null;try{P=JSON.parse(localStorage.getItem("tbrkp"))}catch(x){}
-var nmv=P?P.n+" ("+P.e+")":"-",item=(curTab==="Ranks"?"Rank ":"")+r.n,price=rp(r.p),code="TBRK-"+Math.floor(1000+Math.random()*9000);
+var nmv=P?P.n+" ("+P.e+(P.t?" "+P.t:"")+")":"-",item=(curTab==="Ranks"?"Rank ":"")+r.n,price=rp(r.p),code="TBRK-"+Math.floor(1000+Math.random()*9000);
 var txt="Pesanan "+code+"\nProduk: "+item+"\nHarga: "+price+"\nNametag: "+nmv;
 var info=document.getElementById("coInfo");info.textContent="";
 [[item+" \u00b7 "+price,1],["Nametag: "+nmv],["Kode pesanan: "+code]].forEach(function(l){var d=document.createElement("div");d.textContent=l[0];if(l[1])d.style.fontWeight="800";else d.style.color="var(--muted)";info.appendChild(d)});
@@ -191,21 +192,24 @@ document.getElementById("co").style.display="flex"}
 var coEl=document.getElementById("co");
 document.getElementById("coX").onclick=function(){coEl.style.display="none"};
 coEl.onclick=function(e){if(e.target===coEl)coEl.style.display="none"};
-var ed=null,nm=document.getElementById("nm"),go=document.getElementById("enter"),hint=document.getElementById("hint"),av=document.getElementById("av");
+var jt=null,ed=null,nm=document.getElementById("nm"),go=document.getElementById("enter"),hint=document.getElementById("hint"),av=document.getElementById("av");
 var PT=document.getElementById("pts");
 for(var i=0;i<28;i++){var d=document.createElement("i");d.className="pt";var z=3+Math.random()*5;d.style.cssText="left:"+Math.random()*100+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(6+Math.random()*8)+"s;animation-delay:-"+Math.random()*10+"s";PT.appendChild(d)}
 (function(){var c=av.getContext("2d"),rows=["HHHHHHHH","HHHHHHHH","HSSSSSSH","SWESSEWS","SSSSSSSS","SSMMMMSS","SSMMMMSS","SSSSSSSS"],col={H:"#2b1d12",S:"#c08a62",W:"#fff",E:"#3b3bb5",M:"#8a5a3c"};rows.forEach(function(r,y){for(var x=0;x<8;x++){c.fillStyle=col[r[x]];c.fillRect(x,y,1,1)}})})();
-function ok(){var v=nm.value.trim();return ed==="Java"?/^\w{3,16}$/.test(v):ed==="Bedrock"?(v.length>=1&&v.length<=20):false}
+function ok(){var v=nm.value.trim();return ed==="Java"?(!!jt&&/^\w{3,16}$/.test(v)):ed==="Bedrock"?(v.length>=1&&v.length<=20):false}
 function upd(){go.disabled=!ok()}
-function pick(e,f){ed=e;["Java","Bedrock"].forEach(function(x){document.getElementById("ed"+x).className="ed"+(x===e?" on":"")});nm.disabled=false;nm.placeholder=e==="Java"?"Username Java":"Gamertag Bedrock";hint.textContent=e==="Java"?"Username Java: 3-16 karakter, huruf/angka/_":"Gamertag Bedrock, maksimal 20 karakter";av.classList.remove("pop");void av.offsetWidth;av.classList.add("pop");if(f)nm.focus();upd()}
+function pick(e,f){ed=e;["Java","Bedrock"].forEach(function(x){document.getElementById("ed"+x).className="ed"+(x===e?" on":"")});nm.disabled=false;document.getElementById("jt").style.display=e==="Java"?"block":"none";nm.placeholder=e==="Java"?"Username Java":"Gamertag Bedrock";hint.textContent=e==="Java"?"Username Java: 3-16 karakter, huruf/angka/_":"Gamertag Bedrock, maksimal 20 karakter";av.classList.remove("pop");void av.offsetWidth;av.classList.add("pop");if(f&&(e!=="Java"||jt))nm.focus();upd()}
 document.getElementById("edJava").onclick=function(){pick("Java",1)};
 document.getElementById("edBedrock").onclick=function(){pick("Bedrock",1)};
+function pickT(t,f){jt=t;document.getElementById("jtP").className="ed"+(t==="Premium"?" on":"");document.getElementById("jtC").className="ed"+(t==="Crack"?" on":"");if(f)nm.focus();upd()}
+document.getElementById("jtP").onclick=function(){pickT("Premium",1)};
+document.getElementById("jtC").onclick=function(){pickT("Crack",1)};
 nm.oninput=upd;
 nm.onkeydown=function(e){if(e.key==="Enter")go.click()};
-function show(p){document.getElementById("gate").style.display="none";var c=document.getElementById("chip");c.style.display="inline-block";c.textContent="Halo, "+p.n+" ("+p.e+") \u00b7 ganti"}
-go.onclick=function(){if(!ok())return;var p={n:nm.value.trim(),e:ed};try{localStorage.setItem("tbrkp",JSON.stringify(p))}catch(x){}show(p)};
+function show(p){document.getElementById("gate").style.display="none";var c=document.getElementById("chip");c.style.display="inline-block";c.textContent="Halo, "+p.n+" ("+p.e+(p.t?" "+p.t:"")+") \u00b7 ganti"}
+go.onclick=function(){if(!ok())return;var p={n:nm.value.trim(),e:ed,t:ed==="Java"?jt:null};try{localStorage.setItem("tbrkp",JSON.stringify(p))}catch(x){}show(p)};
 document.getElementById("chip").onclick=function(){document.getElementById("gate").style.display="flex"};
-try{var s=localStorage.getItem("tbrkp");if(s){var q=JSON.parse(s);pick(q.e);nm.value=q.n;upd();show(q)}}catch(x){}
+try{var s=localStorage.getItem("tbrkp");if(s){var q=JSON.parse(s);pick(q.e);if(q.t)pickT(q.t);nm.value=q.n;upd();show(q)}}catch(x){}
 </script>
 </body>
 </html>
