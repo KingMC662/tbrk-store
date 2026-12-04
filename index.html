@@ -80,7 +80,7 @@ a.go{display:block;text-align:center;text-decoration:none;border-radius:12px;pad
 .tag{animation:bump 1.6s ease-in-out infinite}
 .card .buy{position:relative;overflow:hidden;animation:glow 1.8s ease-in-out infinite}
 .buy::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,#fff6 50%,transparent 60%);transform:translateX(-100%);animation:shine 3.5s infinite}
-@media (prefers-reduced-motion:reduce){h1,.card,.card .buy,.buy::after,.pt,#hlogo,.tag{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.ic,h1,.card,.card .buy,.buy::after,.pt,#hlogo,.tag{animation:none!important}}
 button.ip{color:var(--text);cursor:pointer;margin:4px;transition:.2s}
 .ip.ok{border-color:#2ecc71;color:#2ecc71}
 #co{display:none;position:fixed;inset:0;z-index:40;background:#000a;align-items:flex-end;justify-content:center;padding-top:env(safe-area-inset-top,0px)}
@@ -89,6 +89,8 @@ button.ip{color:var(--text);cursor:pointer;margin:4px;transition:.2s}
 .cob .buy{margin-top:6px}
 #coX{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
+.ic{width:72px;height:72px;margin:0 0 6px;animation:float 3s ease-in-out infinite}
+.ic svg{width:100%;height:100%;display:block}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 </style>
 </head>
@@ -130,6 +132,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 <div id="coPay" style="display:none"></div>
 <h4>1. Salin pesanan</h4><button class="buy" id="coCopy" style="width:100%">Salin pesanan</button>
 <h4>2. Bayar di SociaBuzz</h4><p style="margin:0 0 6px;font-size:13px">Dukung sesuai nominal, lalu tempel pesanan tadi di kolom pesan.</p><a class="buy" id="coDc" href="#" target="_blank" rel="noopener">Buka SociaBuzz</a>
+<h4>Atau lewat Discord</h4><p style="margin:0 0 6px;font-size:13px">Kirim pesanan tadi ke admin lewat tiket di Discord.</p><a class="buy" style="background:#5865f2" href="https://discord.gg/uJHPc67ZbS" target="_blank" rel="noopener">Pesan via Discord</a>
 
 <p>Rank, shard, atau key dikirim setelah admin memeriksa pembayaranmu.</p>
 <p>Butuh bantuan? <a href="https://discord.gg/uJHPc67ZbS" target="_blank" rel="noopener" style="color:var(--accent)">Hubungi admin di Discord</a></p></div></div>
@@ -147,10 +150,16 @@ var ranks=[
 ];
 var rp=function(x){return "Rp"+x.toLocaleString("id-ID")};
 var el=document.getElementById("ranks");
+var icN=0;
+function icon(r){var n=++icN,S="M32 4L56 12V30C56 44 46 54 32 60C18 54 8 44 8 30V12Z",c=r.c,sym;
+if(curTab==="Shard")sym='<path d="M32 15L41 30L32 49L23 30Z" fill="#fff"/><path d="M23 30H41M32 15V49" stroke="'+c+'" stroke-width="1.4" fill="none"/>';
+else if(curTab==="Key")sym='<circle cx="26" cy="27" r="7" fill="none" stroke="#fff" stroke-width="4"/><path d="M31 32L46 47M40 41L45 36M44 45L49 40" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>';
+else sym={"TBRK":'<path d="M32 18L43 32L32 46L21 32Z" fill="#fff"/>',"TBRK+":'<path d="M32 17L36.5 27.5L48 28.6L39.3 36.2L42 47.5L32 41.5L22 47.5L24.7 36.2L16 28.6L27.5 27.5Z" fill="#fff"/>',"OG":'<path d="M18 43L19 25L26 33L32 20L38 33L45 25L46 43Z" fill="#fff"/><rect x="18" y="45" width="28" height="4" rx="1" fill="#fff"/>',"Custom":'<path d="M22 26L27 19H37L42 26L32 46Z" fill="#fff"/><path d="M22 26H42M27 19L30 26L32 46L34 26L37 19" stroke="'+c+'" stroke-width="1.2" fill="none"/>',"MEDIA":'<path d="M26 20L46 32L26 44Z" fill="#fff"/>'}[r.n]||"";
+return '<div class="ic" style="filter:drop-shadow(0 4px 10px '+c+'99)"><svg viewBox="0 0 64 64"><defs><linearGradient id="g'+n+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient><clipPath id="c'+n+'"><path d="'+S+'"/></clipPath></defs><path d="'+S+'" fill="'+c+'"/><path d="'+S+'" fill="url(#g'+n+')"/><g clip-path="url(#c'+n+')"><rect x="-30" y="-10" width="12" height="90" fill="#fff" opacity=".5" transform="rotate(25 32 32)"><animate attributeName="x" values="-30;90" dur="3.5s" repeatCount="indefinite"/></rect></g><path d="'+S+'" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2"/><g style="filter:drop-shadow(0 1px 1px #0006)">'+sym+'</g></svg></div>'}
 function render(list){el.innerHTML="";list.forEach(function(r){
 var c=document.createElement("div");c.className="card"+(r.hot?" hot":"");
 c.style.setProperty("--accent",r.c);
-c.innerHTML=(r.hot?'<span class="tag">POPULER</span>':"")+"<h2 style='color:"+r.c+"'>"+r.n+"</h2><div class='price'>"+(r.p?rp(r.p):"Khusus Kreator")+"</div><ul>"+r.f.map(function(f){return "<li>"+f+"</li>"}).join("")+"</ul>";
+c.innerHTML=(r.hot?'<span class="tag">POPULER</span>':"")+icon(r)+"<h2 style='color:"+r.c+"'>"+r.n+"</h2><div class='price'>"+(r.p?rp(r.p):"Khusus Kreator")+"</div><ul>"+r.f.map(function(f){return "<li>"+f+"</li>"}).join("")+"</ul>";
 var b=document.createElement("a");b.className="buy";b.textContent=r.p?"Beli via SociaBuzz":"Daftar via Discord";if(r.p){b.setAttribute("role","button");b.tabIndex=0;b.onclick=function(){openCo(r)}}else{b.href=D}
 c.appendChild(b);el.appendChild(c);c.style.animationDelay=(el.children.length*70)+"ms";
 })}
