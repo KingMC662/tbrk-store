@@ -83,6 +83,12 @@ a.go{display:block;text-align:center;text-decoration:none;border-radius:12px;pad
 @media (prefers-reduced-motion:reduce){h1,.card,.card .buy,.buy::after,.pt,#hlogo,.tag{animation:none!important}}
 button.ip{color:var(--text);cursor:pointer;margin:4px;transition:.2s}
 .ip.ok{border-color:#2ecc71;color:#2ecc71}
+#co{display:none;position:fixed;inset:0;z-index:40;background:#000a;align-items:flex-end;justify-content:center;padding-top:env(safe-area-inset-top,0px)}
+.cob{position:relative;width:100%;max-width:480px;max-height:90%;overflow:auto;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));animation:up .3s ease-out}
+.cob h3{margin:0 0 8px}.cob h4{margin:16px 0 6px;font-size:14px}.cob p{font-size:12px;color:var(--muted);margin:10px 0 0}
+.cob .buy{margin-top:6px}
+#coX{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 </style>
 </head>
@@ -115,21 +121,28 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 
 <div class="box">
 <h3>Cara beli</h3>
-<p style="color:var(--muted);margin:0 0 10px">Ketik <b>/discord</b> di dalam server, lalu buka tiket di Discord untuk membeli rank. Rank MEDIA tidak dijual: hubungi admin untuk mendaftar.</p>
-<a class="go" href="https://discord.gg/uJHPc67ZbS">Gabung Discord</a>
+<p style="color:var(--muted);margin:0">Pilih produk, tekan <b>Beli via SociaBuzz</b>, salin pesanan, lalu tempel di kolom pesan saat membayar. Rank MEDIA tidak dijual: hubungi admin untuk mendaftar.</p>
 </div>
 
+<div id="co"><div class="cob"><button id="coX" aria-label="Tutup">✕</button>
+<h3>Pesanan kamu</h3><div id="coInfo"></div>
+<div id="coPay" style="display:none"></div>
+<h4>1. Salin pesanan</h4><button class="buy" id="coCopy" style="width:100%">Salin pesanan</button>
+<h4>2. Bayar di SociaBuzz</h4><p style="margin:0 0 6px;font-size:13px">Dukung sesuai nominal, lalu tempel pesanan tadi di kolom pesan.</p><a class="buy" id="coDc" href="#" target="_blank" rel="noopener">Buka SociaBuzz</a>
+
+<p>Rank, shard, atau key dikirim setelah admin memeriksa pembayaranmu.</p>
+<p>Butuh bantuan? <a href="https://discord.gg/uJHPc67ZbS" target="_blank" rel="noopener" style="color:var(--accent)">Hubungi admin di Discord</a></p></div></div>
 <footer>© TerbengkalaiStore · Bukan produk resmi Mojang/Microsoft</footer>
 </div>
 
 <script>
 var D="https://discord.gg/uJHPc67ZbS";
 var ranks=[
-{n:"TBRK",p:15000,c:"#5ec8ff",f:["Prefix TBRK & chat prefix","Chat color","ActionHouse limit 15","Max sethome 3","/craft, /nickname, /hide","/enderchest","Kit TBRK (per hari)"]},
-{n:"TBRK+",p:30000,c:"#e0a100",hot:1,f:["Prefix TBRK+ & chat prefix","Chat color","ActionHouse limit 30","Max sethome 4","/craft, /nickname, /hide","/enderchest","/hat","/feed","Kit TBRK+ (per hari)"]},
-{n:"OG",p:50000,c:"#e53935",f:["Prefix OG & chat prefix","Chat color","ActionHouse limit 50","Max sethome 5","/craft, /nickname, /hide","/hat, /itemrename","/heal, /feed","Kit OG (per hari)"]},
+{n:"TBRK",p:15000,c:"#5ec8ff",f:["Prefix TBRK & chat prefix","Chat color","ActionHouse limit 15","Max sethome 5","/craft, /nick, /hide","/enderchest","Kit TBRK (per hari)"]},
+{n:"TBRK+",p:30000,c:"#e0a100",hot:1,f:["Prefix TBRK+ & chat prefix","Chat color","ActionHouse limit 30","Max sethome 7","/craft, /nick, /hide","/enderchest","/hat","/feed","Kit TBRK+ (per hari)"]},
+{n:"OG",p:50000,c:"#e53935",f:["Prefix OG & chat prefix","Chat color","ActionHouse limit 50","Max sethome 10","/craft, /nick, /hide","/hat","/heal, /feed","Kit OG (per hari)"]},
 {n:"Custom",p:100000,c:"#7c4dff",f:["Semua perk OG","/fly","Prefix rank buatan sendiri"]},
-{n:"MEDIA",p:0,c:"#c04fd8",f:["Prefix MEDIA & chat prefix","ActionHouse limit 15","Max sethome 3","/craft, /hide, /nickname","/enderchest, /announcement","Kit MEDIA (per hari)"]}
+{n:"MEDIA",p:0,c:"#c04fd8",f:["Prefix MEDIA & chat prefix","ActionHouse limit 15","Max sethome 5","/craft, /hide, /nick","/enderchest, /announcement","Kit MEDIA (per hari)"]}
 ];
 var rp=function(x){return "Rp"+x.toLocaleString("id-ID")};
 var el=document.getElementById("ranks");
@@ -137,7 +150,7 @@ function render(list){el.innerHTML="";list.forEach(function(r){
 var c=document.createElement("div");c.className="card"+(r.hot?" hot":"");
 c.style.setProperty("--accent",r.c);
 c.innerHTML=(r.hot?'<span class="tag">POPULER</span>':"")+"<h2 style='color:"+r.c+"'>"+r.n+"</h2><div class='price'>"+(r.p?rp(r.p):"Khusus Kreator")+"</div><ul>"+r.f.map(function(f){return "<li>"+f+"</li>"}).join("")+"</ul>";
-var b=document.createElement("a");b.className="buy";b.textContent=r.p?"Beli via Discord":"Daftar via Discord";b.href=D;
+var b=document.createElement("a");b.className="buy";b.textContent=r.p?"Beli via SociaBuzz":"Daftar via Discord";if(r.p){b.setAttribute("role","button");b.tabIndex=0;b.onclick=function(){openCo(r)}}else{b.href=D}
 c.appendChild(b);el.appendChild(c);c.style.animationDelay=(el.children.length*70)+"ms";
 })}
 var shards=[
@@ -154,13 +167,30 @@ var keys=[
 {n:"Amethyst Key",p:7500,c:"#a855f7",f:["1x Amethyst Key","Setara 1.500 shard"]}
 ];
 var tabs={Ranks:ranks,Shard:shards,Key:keys},tb=document.getElementById("tabs");
-function sel(k){[].forEach.call(tb.children,function(t){t.className="tab"+(t.textContent===k?" on":"")});render(tabs[k])}
+function sel(k){curTab=k;[].forEach.call(tb.children,function(t){t.className="tab"+(t.textContent===k?" on":"")});render(tabs[k])}
 Object.keys(tabs).forEach(function(k){var t=document.createElement("button");t.className="tab";t.textContent=k;t.onclick=function(){sel(k)};tb.appendChild(t)});
 sel("Ranks");
 (function(){var m=document.getElementById("mp");for(var i=0;i<24;i++){var d=document.createElement("i");d.className="pt";var z=3+Math.random()*5;d.style.cssText="left:"+Math.random()*100+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(7+Math.random()*9)+"s;animation-delay:-"+Math.random()*12+"s";m.appendChild(d)}var im=document.querySelector(".ban img");if(im)document.getElementById("hlogo").src=im.src})();
 function cp(t,done){function fb(){try{var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();document.execCommand("copy");document.body.removeChild(a)}catch(e){}done()}
 try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}}
 document.querySelectorAll("button.ip").forEach(function(b){var o=b.textContent;b.onclick=function(){cp(b.getAttribute("data-c"),function(){b.textContent="Tersalin \u2713";b.classList.add("ok");setTimeout(function(){b.textContent=o;b.classList.remove("ok")},1300)})}});
+var curTab="Ranks";
+var S="https://sociabuzz.com/deztzy/tribe";
+var PAY=[];
+function openCo(r){
+var P=null;try{P=JSON.parse(localStorage.getItem("tbrkp"))}catch(x){}
+var nmv=P?P.n+" ("+P.e+")":"-",item=(curTab==="Ranks"?"Rank ":"")+r.n,price=rp(r.p),code="TBRK-"+Math.floor(1000+Math.random()*9000);
+var txt="Pesanan "+code+"\nProduk: "+item+"\nHarga: "+price+"\nNametag: "+nmv;
+var info=document.getElementById("coInfo");info.textContent="";
+[[item+" \u00b7 "+price,1],["Nametag: "+nmv],["Kode pesanan: "+code]].forEach(function(l){var d=document.createElement("div");d.textContent=l[0];if(l[1])d.style.fontWeight="800";else d.style.color="var(--muted)";info.appendChild(d)});
+var pl=document.getElementById("coPay");pl.textContent="";
+PAY.forEach(function(m){var b=document.createElement("button");b.className="ip";b.style.cssText="display:block;width:100%;margin:6px 0;text-align:left";var lab=m.n+(m.v?": "+m.v:"")+" "+m.a;b.textContent=lab;if(m.v){b.onclick=function(){cp(m.v,function(){b.textContent="Tersalin \u2713";setTimeout(function(){b.textContent=lab},1200)})}}pl.appendChild(b)});
+var cb=document.getElementById("coCopy");cb.textContent="Salin pesanan";cb.onclick=function(){cp(txt,function(){cb.textContent="Tersalin \u2713";setTimeout(function(){cb.textContent="Salin pesanan"},1200)})};
+document.getElementById("coDc").href=S;
+document.getElementById("co").style.display="flex"}
+var coEl=document.getElementById("co");
+document.getElementById("coX").onclick=function(){coEl.style.display="none"};
+coEl.onclick=function(e){if(e.target===coEl)coEl.style.display="none"};
 var ed=null,nm=document.getElementById("nm"),go=document.getElementById("enter"),hint=document.getElementById("hint"),av=document.getElementById("av");
 var PT=document.getElementById("pts");
 for(var i=0;i<28;i++){var d=document.createElement("i");d.className="pt";var z=3+Math.random()*5;d.style.cssText="left:"+Math.random()*100+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(6+Math.random()*8)+"s;animation-delay:-"+Math.random()*10+"s";PT.appendChild(d)}
