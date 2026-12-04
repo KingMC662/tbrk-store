@@ -68,7 +68,8 @@ a.go{display:block;text-align:center;text-decoration:none;border-radius:12px;pad
 @keyframes bump{50%{transform:scale(1.15)}}
 @keyframes glow{50%{box-shadow:0 0 18px #4aa3ff}}
 @media (prefers-reduced-motion:reduce){#gate,#gate *{animation:none!important}}
-#chip{display:none;margin:10px auto 0;background:none;border:0;color:var(--muted);font-size:14px;cursor:pointer}
+#chip{display:none;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;color:var(--text);font-weight:700;font-size:15px;cursor:pointer;max-width:50vw;overflow:hidden;white-space:nowrap}
+#chip::before{content:"";flex:none;width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#4aa3ff,#1e6fff)}
 .tabs{display:flex;gap:8px;justify-content:center;margin-top:18px}
 .tab{flex:1;max-width:140px;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--text);font-weight:700;font-size:15px;cursor:pointer}
 .tab.on{border-color:var(--accent);color:var(--accent)}
@@ -80,7 +81,7 @@ a.go{display:block;text-align:center;text-decoration:none;border-radius:12px;pad
 .tag{animation:bump 1.6s ease-in-out infinite}
 .card .buy{position:relative;overflow:hidden;animation:glow 1.8s ease-in-out infinite}
 .buy::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,#fff6 50%,transparent 60%);transform:translateX(-100%);animation:shine 3.5s infinite}
-@media (prefers-reduced-motion:reduce){.ic,h1,.card,.card .buy,.buy::after,.pt,#hlogo,.tag{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.mq,.sp,.ic,h1,.card,.card .buy,.buy::after,.pt,#hlogo,.tag{animation:none!important}}
 button.ip{color:var(--text);cursor:pointer;margin:4px;transition:.2s}
 .ip.ok{border-color:#2ecc71;color:#2ecc71}
 #co{display:none;position:fixed;inset:0;z-index:40;background:#000a;align-items:flex-end;justify-content:center;padding-top:env(safe-area-inset-top,0px)}
@@ -91,6 +92,26 @@ button.ip{color:var(--text);cursor:pointer;margin:4px;transition:.2s}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .ic{width:72px;height:72px;margin:0 0 6px;animation:float 3s ease-in-out infinite}
 .ic svg{width:100%;height:100%;display:block}
+.strip{background:linear-gradient(90deg,#2a8bff,#7fd4ff,#2a8bff);color:#04163a;font-weight:700;font-size:14px;overflow:hidden;white-space:nowrap;padding:8px 0}
+.mq{display:inline-block;padding-left:100%;animation:mq 24s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0 12px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;min-width:0}
+.brand img{width:42px;height:42px;flex:none}
+.hero{position:relative;overflow:hidden;margin-top:16px;padding:22px 18px 18px;border:1px solid var(--line);border-radius:24px;text-align:left;background:radial-gradient(ellipse at 85% 20%,#2a8bff44,transparent 60%),linear-gradient(160deg,var(--card),var(--bg))}
+.hero>*{position:relative;z-index:1}
+.hero #hlogo{position:absolute;z-index:0;right:-18px;bottom:-10px;height:170px;opacity:.28}
+.sp{position:absolute!important;right:18px;top:16px;font-size:24px;animation:float 2.5s ease-in-out infinite}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#3d8bff;font-weight:800;letter-spacing:2px;font-size:13px}
+.eyebrow i{width:28px;height:2px;background:currentColor}
+.hero h1{font-size:clamp(26px,8vw,48px);margin:14px 0 8px;line-height:1.1;overflow-wrap:anywhere}
+.hero .sub{font-size:16px;max-width:90%;margin:0 0 14px}
+button.ip.big{background:linear-gradient(90deg,#2a8bff,#7fd4ff);color:#04163a;border:0;font-weight:800;font-size:16px;padding:12px 18px;border-radius:14px;margin:0}
+button.ip.big.ok{background:#2ecc71;color:#04163a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button.ip{margin:0;font-size:13px;padding:6px 12px}
+.chip2{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;background:var(--card)}
+.hint{display:block;font-size:12px;color:var(--muted);margin-top:10px}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 </style>
 </head>
@@ -107,24 +128,39 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 <div id="hint">Pilih Java atau Bedrock dulu.</div>
 <button class="gbtn" id="enter" disabled>Lanjut</button>
 </div></div></div>
+<div class="strip"><div class="mq">Pesanan lewat SociaBuzz atau tiket Discord &bull; Java &amp; Bedrock &bull; Mendukung server &#128142;</div></div>
 <div class="wrap">
-<header>
+<div class="bar"><div class="brand"><img id="hlogo2" alt="TBRK SMP"><span>TerbengkalaiStore</span></div><button id="chip"></button></div>
+<section class="hero">
+<span class="sp">&#10024;</span>
 <img id="hlogo" alt="TBRK SMP">
+<div class="eyebrow"><i></i>OFFICIAL STORE</div>
 <h1>TerbengkalaiStore</h1>
-<p class="sub">Dukung server & dapatkan rank eksklusif</p>
-<button class="ip" data-c="tbrksmp.xyz">Java: tbrksmp.xyz</button>
+<p class="sub">Naikkan level petualanganmu di TBRK SMP dengan rank, key, dan shard.</p>
+<button class="ip big" data-c="tbrksmp.xyz">Java: tbrksmp.xyz</button>
+<div class="chips">
 <button class="ip" data-c="play.tbrksmp.xyz">Bedrock: play.tbrksmp.xyz</button>
 <button class="ip" data-c="19398">Port: 19398</button>
-<span style="display:block;font-size:12px;color:var(--muted);margin-top:6px">Ketuk IP untuk menyalin</span>
-<button id="chip"></button>
-</header>
+<span class="chip2">Java &amp; Bedrock</span>
+<span class="chip2">Bayar via SociaBuzz / Discord</span>
+<span class="chip2">Mendukung server</span>
+</div>
+<span class="hint">Ketuk IP untuk menyalin</span>
+</section>
 
 <div class="tabs" id="tabs"></div>
 <div class="grid" id="ranks"></div>
 
 <div class="box">
 <h3>Cara beli</h3>
-<p style="color:var(--muted);margin:0">Pilih produk, tekan <b>Beli via SociaBuzz</b>, salin pesanan, lalu tempel di kolom pesan saat membayar. Rank MEDIA tidak dijual: hubungi admin untuk mendaftar.</p>
+<ol style="margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:15px;line-height:1.7">
+<li>Isi <b>nametag</b> dan pilih Java (Premium/Crack) atau Bedrock.</li>
+<li>Pilih tab <b>Ranks</b>, <b>Shard</b>, atau <b>Key</b>, lalu tekan <b>Buy Now</b>.</li>
+<li>Tekan <b>Salin pesanan</b>.</li>
+<li>Bayar lewat <b>SociaBuzz</b> (dukung sesuai nominal, tempel pesanan di kolom pesan), atau kirim pesanan lewat tiket <b>Discord</b>.</li>
+<li>Tunggu admin mengecek, lalu pembelianmu dikirim ke akun di server.</li>
+</ol>
+<p style="color:var(--muted);font-size:13px;margin:10px 0 0">Rank MEDIA tidak dijual: hubungi admin untuk mendaftar.</p>
 </div>
 
 <div id="co"><div class="cob"><button id="coX" aria-label="Tutup">✕</button>
@@ -160,27 +196,28 @@ function render(list){el.innerHTML="";list.forEach(function(r){
 var c=document.createElement("div");c.className="card"+(r.hot?" hot":"");
 c.style.setProperty("--accent",r.c);
 c.innerHTML=(r.hot?'<span class="tag">POPULER</span>':"")+icon(r)+"<h2 style='color:"+r.c+"'>"+r.n+"</h2><div class='price'>"+(r.p?rp(r.p):"Khusus Kreator")+"</div><ul>"+r.f.map(function(f){return "<li>"+f+"</li>"}).join("")+"</ul>";
-var b=document.createElement("a");b.className="buy";b.textContent=r.p?"Beli via SociaBuzz":"Daftar via Discord";if(r.p){b.setAttribute("role","button");b.tabIndex=0;b.onclick=function(){openCo(r)}}else{b.href=D}
+var b=document.createElement("a");b.className="buy";b.textContent=r.p?"Buy Now":"Daftar via Discord";if(r.p){b.setAttribute("role","button");b.tabIndex=0;b.onclick=function(){openCo(r)}}else{b.href=D}
 c.appendChild(b);el.appendChild(c);c.style.animationDelay=(el.children.length*70)+"ms";
 })}
 var shards=[
-{n:"1.000 Shard",p:5000,c:"#38bdf8",f:["1.000 Shard"]},
-{n:"5.000 Shard",p:25000,c:"#38bdf8",hot:1,f:["5.000 Shard"]},
-{n:"10.000 Shard",p:50000,c:"#38bdf8",f:["10.000 Shard"]},
-{n:"20.000 Shard",p:100000,c:"#38bdf8",f:["20.000 Shard"]}
+{n:"500 Shard",p:5000,c:"#38bdf8",f:["500 Shard"]},
+{n:"1.000 Shard",p:10000,c:"#38bdf8",f:["1.000 Shard"]},
+{n:"5.000 Shard",p:50000,c:"#38bdf8",hot:1,f:["5.000 Shard"]},
+{n:"10.000 Shard",p:100000,c:"#38bdf8",f:["10.000 Shard"]},
+{n:"20.000 Shard",p:200000,c:"#38bdf8",f:["20.000 Shard"]}
 ];
 var keys=[
-{n:"Common Key",p:250,c:"#8a8fa3",f:["1x Common Key","Setara 50 shard"]},
-{n:"Prime Key",p:5000,c:"#3b82f6",f:["1x Prime Key","Setara 1.000 shard"]},
-{n:"Crimson Key",p:5000,c:"#dc143c",f:["1x Crimson Key","Setara 1.000 shard"]},
-{n:"Gold Key",p:4000,c:"#e0a100",f:["1x Gold Key","Setara 800 shard"]},
-{n:"Amethyst Key",p:7500,c:"#a855f7",f:["1x Amethyst Key","Setara 1.500 shard"]}
+{n:"Common Key",p:500,c:"#8a8fa3",f:["1x Common Key","Setara 50 shard"]},
+{n:"Prime Key",p:10000,c:"#3b82f6",f:["1x Prime Key","Setara 1.000 shard"]},
+{n:"Crimson Key",p:10000,c:"#dc143c",f:["1x Crimson Key","Setara 1.000 shard"]},
+{n:"Gold Key",p:8000,c:"#e0a100",f:["1x Gold Key","Setara 800 shard"]},
+{n:"Amethyst Key",p:15000,c:"#a855f7",f:["1x Amethyst Key","Setara 1.500 shard"]}
 ];
 var tabs={Ranks:ranks,Shard:shards,Key:keys},tb=document.getElementById("tabs");
 function sel(k){curTab=k;[].forEach.call(tb.children,function(t){t.className="tab"+(t.textContent===k?" on":"")});render(tabs[k])}
 Object.keys(tabs).forEach(function(k){var t=document.createElement("button");t.className="tab";t.textContent=k;t.onclick=function(){sel(k)};tb.appendChild(t)});
 sel("Ranks");
-(function(){var m=document.getElementById("mp");for(var i=0;i<24;i++){var d=document.createElement("i");d.className="pt";var z=3+Math.random()*5;d.style.cssText="left:"+Math.random()*100+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(7+Math.random()*9)+"s;animation-delay:-"+Math.random()*12+"s";m.appendChild(d)}var im=document.querySelector(".ban img");if(im)document.getElementById("hlogo").src=im.src})();
+(function(){var m=document.getElementById("mp");for(var i=0;i<24;i++){var d=document.createElement("i");d.className="pt";var z=3+Math.random()*5;d.style.cssText="left:"+Math.random()*100+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(7+Math.random()*9)+"s;animation-delay:-"+Math.random()*12+"s";m.appendChild(d)}var im=document.querySelector(".ban img");if(im)document.getElementById("hlogo").src=im.src;document.getElementById("hlogo2").src=im.src})();
 function cp(t,done){function fb(){try{var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();document.execCommand("copy");document.body.removeChild(a)}catch(e){}done()}
 try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}}
 document.querySelectorAll("button.ip").forEach(function(b){var o=b.textContent;b.onclick=function(){cp(b.getAttribute("data-c"),function(){b.textContent="Tersalin \u2713";b.classList.add("ok");setTimeout(function(){b.textContent=o;b.classList.remove("ok")},1300)})}});
@@ -215,7 +252,7 @@ document.getElementById("jtP").onclick=function(){pickT("Premium",1)};
 document.getElementById("jtC").onclick=function(){pickT("Crack",1)};
 nm.oninput=upd;
 nm.onkeydown=function(e){if(e.key==="Enter")go.click()};
-function show(p){document.getElementById("gate").style.display="none";var c=document.getElementById("chip");c.style.display="inline-block";c.textContent="Halo, "+p.n+" ("+p.e+(p.t?" "+p.t:"")+") \u00b7 ganti"}
+function show(p){document.getElementById("gate").style.display="none";var c=document.getElementById("chip");c.style.display="flex";c.title="Ganti nametag";c.textContent=p.n}
 go.onclick=function(){if(!ok())return;var p={n:nm.value.trim(),e:ed,t:ed==="Java"?jt:null};try{localStorage.setItem("tbrkp",JSON.stringify(p))}catch(x){}show(p)};
 document.getElementById("chip").onclick=function(){document.getElementById("gate").style.display="flex"};
 try{var s=localStorage.getItem("tbrkp");if(s){var q=JSON.parse(s);pick(q.e);if(q.t)pickT(q.t);nm.value=q.n;upd();show(q)}}catch(x){}
